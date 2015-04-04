@@ -1,22 +1,24 @@
 Installation Procedure:
 
-Install Docker (Not from the ubuntu repo, it's outdated)
+Install Docker (Not from the ubuntu repo, it's outdated), and the dependencies.
 ```
-sudo add-apt-repository ppa:docker-maint/testing
 sudo apt-get update
-sudo apt-get install docker.io
+sudo apt-get install git build-essential curl python-software-properties zlib1g-dev zip unzip
+sudo add-apt-repository ppa:docker-maint/testing
+sudo add-apt-repository ppa:chris-lea/redis-server
+sudo apt-key adv --keyserver hkp://keyserver.ubuntu.com:80 --recv 7F0CEB10
+echo 'deb http://downloads-distro.mongodb.org/repo/ubuntu-upstart dist 10gen' | sudo tee /etc/apt/sources.list.d/mongodb.list
+sudo apt-get update
+sudo apt-get install docker.io mongodb-org redis-server
 ```
+Warning, MongoDB should be < 3.x, it seems to fail.
 
-Clone the repo
-
-`sudo docker build .`
-
-`sudo docker images` (Retrieve the image ID)
-
-From: https://github.com/sharelatex/sharelatex-docker-image/issues/2
-
-`docker run -d --name sharemongo mongo:2.6.9` From: https://github.com/sharelatex/sharelatex-docker-image/issues/7
-`docker run -d --name shareredis redis:latest` 
+Clone the repo, and build the docker image.
+```
+git clone git@github.com:ytifle/sharelatex-docker-image.git
+cd sharelatex-docker-image
+sudo docker build -t ytifle/sharelatex_ssl .
+```
 
 Substitute __DIE__STUFF__
 
