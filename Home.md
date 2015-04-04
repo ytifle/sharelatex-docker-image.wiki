@@ -1,3 +1,5 @@
+Install Docker (Not from the ubuntu repo, it's outdated, plus, it's docker.io (not docker))
+
 Clone the repo
 
 `sudo docker build .`
@@ -11,4 +13,7 @@ From: https://github.com/sharelatex/sharelatex-docker-image/issues/2
 
 Substitute __DIE__STUFF__
 
-`sudo docker run -P -p 5000:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://mongo/sharelatex --env SHARELATEX_REDIS_HOST=redis --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --link sharemongo:mongo --link shareredis:redis --name sharelatex __DAS__IMAGE_ID__`
+`sudo docker run -d -P -p 443:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://mongo/sharelatex --env SHARELATEX_REDIS_HOST=redis --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --link sharemongo:mongo --link shareredis:redis --name sharelatex __DAS__IMAGE_ID__`
+
+Remove `-d` to output to terminal
+The `-p 443:443` is for forwarding the port (OUTSIDE:DOCKER)
