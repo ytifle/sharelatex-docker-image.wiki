@@ -20,6 +20,16 @@ cd sharelatex-docker-image
 sudo docker build -t ytifle/sharelatex_ssl .
 ```
 
+Install TeXLive
+```
+wget http://mirror.ctan.org/systems/texlive/tlnet/install-tl-unx.tar.gz
+tar -xvf install-tl-unx.tar.gz
+cd install-tl-*
+sudo ./install-tl
+export PATH=/usr/local/texlive/2014/bin/x86_64-linux:$PATH # You might need to do this as root (sudo su)
+sudo tlmgr install latexmk # You might need to do this as root (sudo su)
+```
+
 Substitute __DIE__STUFF__
 
 `sudo docker run -d -P -p 443:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://mongo/sharelatex --env SHARELATEX_REDIS_HOST=redis --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --link sharemongo:mongo --link shareredis:redis --name sharelatex __DAS__IMAGE_ID__`
