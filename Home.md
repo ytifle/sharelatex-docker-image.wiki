@@ -17,3 +17,7 @@ Substitute __DIE__STUFF__
 
 Remove `-d` to output to terminal
 The `-p 443:443` is for forwarding the port (OUTSIDE:DOCKER)
+
+Then, create an admin
+
+`docker exec sharelatex /bin/bash -c "cd /var/www/sharelatex/web; grunt create-admin-user --email joe@example.com"`
