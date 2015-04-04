@@ -1,4 +1,11 @@
-Install Docker (Not from the ubuntu repo, it's outdated, plus, it's docker.io (not docker))
+Installation Procedure:
+
+Install Docker (Not from the ubuntu repo, it's outdated)
+```
+sudo add-apt-repository ppa:docker-maint/testing
+sudo apt-get update
+sudo apt-get install docker.io
+```
 
 Clone the repo
 
