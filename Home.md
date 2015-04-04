@@ -1,0 +1,14 @@
+Clone the repo
+
+`sudo docker build .`
+
+`sudo docker images` (Retrieve the image ID)
+
+From: https://github.com/sharelatex/sharelatex-docker-image/issues/2
+
+`docker run -d --name sharemongo mongo:2.6.9` From: https://github.com/sharelatex/sharelatex-docker-image/issues/7
+`docker run -d --name shareredis redis:latest` 
+
+Substitute __DIE__STUFF__
+
+`sudo docker run -P -p 5000:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://mongo/sharelatex --env SHARELATEX_REDIS_HOST=redis --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --link sharemongo:mongo --link shareredis:redis --name sharelatex __DAS__IMAGE_ID__`
