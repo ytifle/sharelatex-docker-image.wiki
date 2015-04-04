@@ -21,7 +21,7 @@ Edit MongoDB and Redis to allow docker connections
 bind_ip = 172.17.42.1
 ...
 
-# /etc/redis/redis.conf
+# /etc/redis/redis.conf (don't add more entries, add them after if more binds are needed)
 ...
 bind 172.17.42.1
 ...
@@ -46,11 +46,13 @@ sudo tlmgr install latexmk # You might need to do this as root (sudo su)
 
 Substitute __DIE__STUFF__
 
-`sudo docker run -d -P -p 443:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://mongo/sharelatex --env SHARELATEX_REDIS_HOST=redis --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --link sharemongo:mongo --link shareredis:redis --name sharelatex __DAS__IMAGE_ID__`
+```
+sudo docker run -d -P -p 443:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://mongo/sharelatex --env SHARELATEX_REDIS_HOST=redis --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --link sharemongo:mongo --link shareredis:redis --name sharelatex ytifle/sharelatex_ssl
+```
 
-Remove `-d` to output to terminal
-The `-p 443:443` is for forwarding the port (OUTSIDE:DOCKER)
+The parameter `-p 443:443` forwards the port to the host system (system_port:docker_port). Internally, ngnix uses 443, so if you want to use a custom port, just edit the system_port.
 
 Then, create an admin
-
-`docker exec sharelatex /bin/bash -c "cd /var/www/sharelatex/web; grunt create-admin-user --email joe@example.com"`
+```
+docker exec sharelatex /bin/bash -c "cd /var/www/sharelatex/web; grunt create-admin-user --email joe@example.com"
+```
