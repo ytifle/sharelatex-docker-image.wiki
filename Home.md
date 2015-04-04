@@ -16,7 +16,7 @@ Warning, MongoDB should be < 3.x, it seems to fail.
 Edit MongoDB and Redis to allow docker connections
 
 ```
-# /etc/mongod.conf
+# /etc/mongod.conf (replace, don't add more bind_ip entries)
 ...
 bind_ip = 172.17.42.1
 ...
