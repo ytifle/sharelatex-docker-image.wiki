@@ -46,9 +46,7 @@ sudo tlmgr install latexmk # You might need to do this as root (sudo su)
 
 Substitute __DIE__STUFF__
 
-`
-sudo docker run -d -P -p 443:443 -v /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://dockerhost/sharelatex --env SHARELATEX_REDIS_HOST=dockerhost --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --name sharelatex ytifle/sharelatex_ssl
-`
+`sudo docker run -d -P -p 443:443 -v /usr/local/texlive /opt/sharelatex --env SHARELATEX_MONGO_URL=mongodb://dockerhost/sharelatex --env SHARELATEX_REDIS_HOST=dockerhost --env SHARELATEX_ADMIN_EMAIL="__DAS__ADMIN__EMAIL__" --env SHARELATEX_SITE_URL="https://__DAS__URL__" --env SHARELATEX_APP_NAME="__DAS__NAME__" --env SHARELATEX_SECURE_COOKIE=true --name sharelatex ytifle/sharelatex_ssl`
 
 The parameter `-p 443:443` forwards the port to the host system (system_port:docker_port). Internally, ngnix uses 443, so if you want to use a custom port, just edit the system_port.
 
