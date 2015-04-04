@@ -13,6 +13,20 @@ sudo apt-get install docker.io mongodb-org redis-server
 ```
 Warning, MongoDB should be < 3.x, it seems to fail.
 
+Edit MongoDB and Redis to allow docker connections
+
+```
+# /etc/mongod.conf
+...
+bind_ip = 172.17.42.1
+...
+
+# /etc/redis/redis.conf
+...
+bind 172.17.42.1
+...
+```
+
 Clone the repo, and build the docker image.
 ```
 git clone git@github.com:ytifle/sharelatex-docker-image.git
